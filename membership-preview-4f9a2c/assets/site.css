@@ -302,3 +302,15 @@ details.qa summary:after{color:#e0392c}
 .section-title:before{content:'';display:block;width:40px;height:4px;border-radius:2px;background:#1a1a2e;margin:0 auto 18px}
 .section:nth-of-type(3n+1) .section-title:before{background:#e0392c}.section:nth-of-type(3n+2) .section-title:before{background:#2f9e6e}.section:nth-of-type(3n+3) .section-title:before{background:#c8901f}
 .feature-card .num{min-width:52px;height:52px;border-radius:26px;box-shadow:0 4px 10px rgba(20,20,50,.12)}
+
+/* ===== カードは2列基準（3列禁止）。奇数の最後の1枚は、中央に1枚で置く ===== */
+.grid2,.grid3,.plan-grid,.promise{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;justify-content:stretch}
+.grid2>.feature-card,.grid3>.feature-card,.plan-grid>.plan,.promise>div{max-width:none;flex:none;width:100%}
+.grid2>*:last-child:nth-child(odd),.grid3>*:last-child:nth-child(odd),.plan-grid>*:last-child:nth-child(odd),.promise>*:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 12px)}
+@media(max-width:700px){.grid2,.grid3,.plan-grid,.promise{grid-template-columns:1fr}.grid2>*:last-child:nth-child(odd),.grid3>*:last-child:nth-child(odd),.plan-grid>*:last-child:nth-child(odd),.promise>*:last-child:nth-child(odd){width:100%}}
+.plan{max-width:none}
+.plan .price{white-space:nowrap}
+.plan ul{display:inline-block;text-align:left;margin:10px 0 0}
+.step{flex:1 1 150px;max-width:none}
+.timeline{flex-wrap:wrap}
+.feature-card .num{white-space:nowrap}
